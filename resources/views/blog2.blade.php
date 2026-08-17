@@ -11,6 +11,7 @@
                 <th scope="col">Title</th>
                 {{-- <th scope="col">Content</th> --}}
                 <th scope="col">Status</th>
+                <th scope="col">Edit</th>
                 <th scope="col">Control</th>
             </tr>
         </thead>
@@ -21,12 +22,13 @@
                     {{-- <td>{{ Str::limit($item->content, 20) }}</td> --}}
                     <td>
                         @if ($item->status)
-                            <span class="btn btn-success">เผยแพร่</span>
+                            <a href="{{ Route('change', $item->id) }}" class="btn btn-success">เผยแพร่</a>
                         @else
-                            <span class="btn btn-danger">ไม่เผยแพร่</span>
+                            <a href="{{ Route('change', $item->id) }}" class="btn btn-danger">ไม่เผยแพร่</a>
                         @endif
                     </td>
-                    <td><a href="/delete/{{ $item->id }}" class="btn btn-danger"
+                    <td><a href="{{ Route('edit', $item->id) }}" class="btn btn-warning">แก้ไข</a></td>
+                    <td><a href="{{ Route('delete', $item->id) }}" class="btn btn-danger"
                             onclick="return confirm('คุณต้องการลบบทความนี้ {{ $item->title }} จริงหรือไม่?')">ลบ</a></td>
                 </tr>
             @endforeach

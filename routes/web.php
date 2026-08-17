@@ -19,7 +19,7 @@ Route::get('/blog', function () {
 Route::get('/about2', [AdminController::class, 'about2'])->name('about2');
 Route::get('/blog2', [AdminController::class, 'blog2'])->name('blog2');
 Route::get('/create', [AdminController::class, 'create'])->name('create');
-Route::post('/insert', [AdminController::class, 'insert']);
+Route::post('/insert', [AdminController::class, 'insert'])->name('insert');
 
 Route::get('/test-db', function () {
     try {
@@ -30,4 +30,7 @@ Route::get('/test-db', function () {
     }
 });
 
-Route::get('/delete/{id}', [AdminController::class, 'delete']);
+Route::get('/delete/{id}', [AdminController::class, 'delete'])->name('delete');
+Route::get('/change/{id}', [AdminController::class, 'change'])->name('change');
+Route::get('/edit/{id}', [AdminController::class, 'edit'])->name('edit');
+Route::post('/update/{id}', [AdminController::class, 'update'])->name('update');
